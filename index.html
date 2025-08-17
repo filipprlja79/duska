@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💌 Za moju ljubav</title>
+  <style>
+    :root{
+      --bg1:#ff9aa2; --bg2:#ffb7b2; --bg3:#ffdac1; --bg4:#e2f0cb; --bg5:#b5ead7; --bg6:#c7ceea;
+      --card:#ffffffcc; --ink:#1a1a1a; --accent:#ff3b7a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: system-ui, sans-serif;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3),var(--bg4),var(--bg5),var(--bg6));
+      background-size:300% 300%; animation:bgMove 18s ease-in-out infinite;
+      overflow:hidden; color:var(--ink);
+    }
+    @keyframes bgMove {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .container{width:min(680px,92vw);padding:22px}
+    .card{background:var(--card);backdrop-filter:blur(6px);border-radius:20px;padding:26px;
+      text-align:center;box-shadow:0 20px 40px #0002}
+    h1{margin:.2rem 0 .6rem;font-size:2rem}
+    p{margin:.5rem auto;max-width:46ch}
+    .btn{background:#fff;color:var(--accent);padding:14px 18px;border-radius:999px;font-weight:700;
+      border:0;cursor:pointer;box-shadow:0 10px 20px #f37a,0 2px 6px #0002}
+    .heartbeat{animation:beat 1.2s infinite}
+    @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}50%{transform:scale(.98)}75%{transform:scale(1.12)}}
+    .hidden{display:none}
+    .choices{margin-top:12px;display:flex;gap:10px;justify-content:center}
+    .choice{padding:10px 14px;background:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+    .floater{position:absolute;bottom:-40px;font-size:24px;animation:rise linear forwards}
+    @keyframes rise{0%{transform:translateY(0)}100%{transform:translateY(-110vh)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="card-intro">
+      <h1>💌 Imam malu poruku za tebe</h1>
+      <p>Dodirni dugme i obećavam – biće slatko kao tvoj osmijeh.</p>
+      <button class="btn" id="openBtn"><span class="heartbeat">❤️</span> Otvori</button>
+    </div>
+
+    <div class="card hidden" id="card-main">
+      <h1>Draga <span id="herName">Ljubavi</span> ❤️</h1>
+      <p id="line1"></p>
+      <p id="line2"></p>
+      <p id="line3"></p>
+      <div class="choices hidden" id="choices">
+        <button class="choice yes" id="yesBtn">Da 😊</button>
+        <button class="choice no" id="noBtn">Ne 😅</button>
+      </div>
+      <p class="hidden" id="footerNote">Odlično! Vidimo se kasnije. – <span id="myName">Tvoj Tajni Obožavalac</span></p>
+    </div>
+  </div>
+
+  <script>
+    const HER_NAME = "Ljubavi";     
+    const YOUR_NAME = "Duska"; 
+    const lines = [
+      "Samo da ti kazem: volim te vise nego juce, a manje nego sjutra.",
+      "Hvala ti za svaki osmijeh i svaki zagrljaj.",
+      "Ako si slobodna sledeci vikend, vodim te na veceru. Hoces?"
+    ];
+
+    const openBtn=document.getElementById("openBtn"),
+          intro=document.getElementById("card-intro"),
+          main=document.getElementById("card-main"),
+          l1=document.getElementById("line1"),
+          l2=document.getElementById("line2"),
+          l3=document.getElementById("line3"),
+          choices=document.getElementById("choices"),
+          yesBtn=document.getElementById("yesBtn"),
+          noBtn=document.getElementById("noBtn"),
+          footerNote=document.getElementById("footerNote"),
+          herName=document.getElementById("herName"),
+          myName=document.getElementById("myName");
+
+    herName.textContent=HER_NAME; myName.textContent=YOUR_NAME;
+
+    function typeLine(el,text,spd=30){return new Promise(res=>{el.textContent="";let i=0;
+      (function t(){el.textContent+=text.charAt(i);i++;i<text.length?setTimeout(t,spd):res();})();});}
+
+    openBtn.onclick=async()=>{
+      intro.classList.add("hidden"); main.classList.remove("hidden");
+      await typeLine(l1,lines[0]); await typeLine(l2,lines[1]); await typeLine(l3,lines[2]);
+      choices.classList.remove("hidden");
+    }
+    yesBtn.onclick=()=>{choices.classList.add("hidden");footerNote.classList.remove("hidden");}
+    noBtn.onmouseenter=()=>{noBtn.style.position="absolute";noBtn.style.left=Math.random()*80+"%";noBtn.style.top=Math.random()*60+"%";}
+  </script>
+</body>
+</html>
